@@ -1,0 +1,31 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        Schema::create('insurance_companies', function (Blueprint $table) {
+            $table->id();
+            $table->string('company_code')->unique();
+            $table->string('name');
+            $table->string('contact_email');
+            $table->string('contact_phone');
+            $table->text('address');
+            $table->date('contract_start');
+            $table->date('contract_end')->nullable();
+            $table->decimal('credit_limit', 14, 2)->default(0);
+            $table->decimal('current_balance', 14, 2)->default(0);
+            $table->integer('payment_terms_days')->default(30);
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('insurance_companies');
+    }
+};
